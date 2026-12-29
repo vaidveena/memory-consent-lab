@@ -1,0 +1,2 @@
+Headless Chrome UI smoke check
+PASS: initialization, consent, saved memory, pending-context invalidation, forgetting, safe text rendering, conversation ending, scenario execution, trace rendering, and no page overflow at a 390px viewport.

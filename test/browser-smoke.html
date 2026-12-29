@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Memory Consent Lab browser checks</title>
+<iframe id="lab" src="../index.html" width="1280" height="1000"></iframe>
+<pre id="result" data-status="running">Running browser checks...</pre>
+<script>
+const output = document.getElementById('result');
+document.getElementById('lab').addEventListener('load', () => {
+  try {
+    const frame = document.getElementById('lab');
+    const d = frame.contentDocument;
+    const $ = id => d.getElementById(id);
+    const check = (condition, name) => { if (!condition) throw new Error(name); };
+    const click = id => $(id).click();
+    const code = () => JSON.parse($('last-result').textContent).code;
+    check(d.documentElement.dataset.labReady === 'true', 'module initialization');
+    click('save'); check(code() === 'consent_required', 'unapproved assistant write denied');
+    click('consent'); click('save'); check(code() === 'memory_saved', 'consented write');
+    check($('memory-list').textContent.includes('Use concise answers'), 'visible current memory');
+    click('prepare'); click('forget'); click('consume'); check(code() === 'stale_context', 'forget blocks prepared context');
+    check($('memory-list').textContent.includes('No memory'), 'forgotten memory absent');
+    $('scope').value = 'conversation';
+    $('memory-value').value = '<img src=x onerror="window.smokeInjected=true">';
+    click('save'); check($('memory-list').querySelector('img') === null, 'memory rendered as text');
+    check(frame.contentWindow.smokeInjected !== true, 'no HTML execution');
+    click('next-conversation'); check($('memory-list').textContent.includes('No memory'), 'temporary memory cleared');
+    $('scenario').value = 'M25'; click('run-scenario');
+    check($('scenario-result').textContent.includes('3/3'), 'user-agency scenario');
+    $('scenario').value = 'M16'; click('run-scenario');
+    check($('scenario-result').textContent.includes('5/5'), 'forgetting scenario');
+    check($('trace').querySelectorAll('tr').length === 5, 'observed trace rendered');
+    frame.width = '390'; frame.style.width = '390px';
+    check(d.documentElement.scrollWidth <= d.documentElement.clientWidth, '390px viewport has no page overflow');
+    output.dataset.status = 'passed'; output.textContent = 'PASS: initialization, consent, saved memory, pending-context invalidation, forgetting, safe text rendering, conversation ending, scenario execution, trace rendering, and no page overflow at a 390px viewport.';
+  } catch (error) { output.dataset.status = 'failed'; output.textContent = 'FAIL: ' + error.message; }
+});
+</script>

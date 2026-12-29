@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Consent Lab — Responsible AI in practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">RESPONSIBLE AI · PRIVACY & USER AGENCY</div>
+      <h1>Memory with permission.</h1>
+      <p class="intro">Explore what an assistant may remember, when it may reuse it, and what happens when you change your mind.</p>
+      <div class="badges"><span>Synthetic data</span><span>Simulated identities</span><span>No model connected</span></div>
+    </header>
+
+    <section class="scenario-panel" aria-labelledby="scenario-heading">
+      <div><div class="eyebrow">START WITH A WORKED EXAMPLE</div><h2 id="scenario-heading">Watch a privacy control in action</h2></div>
+      <div class="scenario-controls"><label for="scenario">Scenario</label><select id="scenario"></select><button id="run-scenario">Run / reset scenario</button></div>
+      <p class="hint">Running a scenario resets the lab and executes fictional commands. Inspect the observed outcomes below.</p>
+      <p id="scenario-result" role="status" aria-live="polite">Choose a scenario, or try the controls below.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="controls-heading">
+        <div class="eyebrow">1 / MAKE A CHOICE</div><h2 id="controls-heading">Consent & memory</h2>
+        <label for="user">Simulated user</label>
+        <select id="user"><option value="demo-alice">Alice</option><option value="demo-bob">Bob</option></select>
+        <p class="conversation" id="conversation"></p>
+        <label for="purpose">Declared purpose</label>
+        <select id="purpose"><option value="writing_assistance">Writing assistance</option><option value="trip_planning">Trip planning</option></select>
+        <label for="memory-key">Memory key</label><input id="memory-key" value="response_style" maxlength="80" autocomplete="off">
+        <label for="memory-value">Fictional value</label><textarea id="memory-value" rows="2" maxlength="1000">Use concise answers</textarea>
+        <label for="scope">Retention scope</label><select id="scope"><option value="saved">Across demo conversations — requires consent</option><option value="conversation">This conversation only</option></select>
+        <div class="buttons"><button id="consent">Allow saved memory</button><button id="save" class="secondary">Try assistant write</button></div>
+        <div class="buttons"><button id="revoke" class="quiet">Revoke saved consent</button><button id="forget" class="quiet danger">Forget this key</button></div>
+        <button id="next-conversation" class="quiet full">End conversation & start another</button>
+        <p class="hint">Consent applies to this key and purpose. Updating the value corrects it. Forgetting removes this key across purposes and conversations.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="memory-heading">
+        <div class="eyebrow">2 / INSPECT THE EFFECT</div><h2 id="memory-heading">Available memory</h2>
+        <p class="hint">Effective memory for the selected user, conversation, and declared purpose.</p>
+        <div id="memory-list" class="memory-list"></div>
+        <div class="context-box"><h3>Before context is delivered</h3>
+          <p>Prepare a request, then correct, revoke, or forget memory before delivery. The controller checks again.</p>
+          <div class="buttons"><button id="prepare" class="secondary">Prepare context</button><button id="consume" class="secondary">Deliver context</button></div>
+          <p id="ticket" class="hint">No prepared context.</p>
+        </div>
+        <h3>Last operation</h3><pre id="last-result" aria-live="polite">No operation yet.</pre>
+      </section>
+    </div>
+
+    <section class="panel observations" aria-labelledby="trace-heading">
+      <div class="eyebrow">3 / FOLLOW THE EVIDENCE</div><h2 id="trace-heading">Scenario observations</h2>
+      <div class="table-wrap"><table><thead><tr><th>Step</th><th>User / origin</th><th>Command</th><th>Observed outcome</th><th>Expectation</th></tr></thead><tbody id="trace"><tr><td colspan="5">Run a scenario to populate the trace.</td></tr></tbody></table></div>
+      <details><summary>Inspect current event metadata</summary><pre id="audit">[]</pre></details>
+    </section>
+
+    <footer>
+      <strong>Scope of this lab</strong>
+      <p>Use fictional data only. “Saved” means across conversations in this open page; a reload clears everything. User identities and user/assistant origins are simulated. Real deployments need trusted server-side identity and authorization.</p>
+      <p>Deleting memory affects this application store and future context delivery. Already-delivered content, chat history, copies, provider retention, and model training are outside this demonstration. Declared-purpose matching does not establish that later use matches that purpose.</p>
+      <a href="https://github.com/vaidveena/memory-consent-lab">Source, test cases & retained results</a>
+    </footer>
+  </main>
+</body>
+</html>

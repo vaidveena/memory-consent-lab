@@ -1,0 +1,13 @@
+{
+  "name": "memory-consent-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A deterministic lab for explicit memory consent, purpose limits, correction, and forgetting.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "eval": "node evaluate.js --write",
+    "check:evidence": "node evaluate.js --check"
+  }
+}
